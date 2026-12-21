@@ -18,9 +18,13 @@ def decide_to_generate(state: State):
 
 
 def grader(state: State):
-    if state['supported'] or state['generation_count'] > MAX_GENERATIONS:
-        return "yes"
-    return "no"
+    if state['supported']:
+        return "end"
+
+    if state['generation_count'] >= MAX_GENERATIONS:
+        return "no_answer"
+
+    return "retry"
 
 
 graph.add_node("retrieve_node", retrieve_node)
@@ -48,8 +52,9 @@ graph.add_edge("generate_answer", "grade_answer")
 graph.add_edge("no_answer", END)
 
 graph.add_conditional_edges("grade_answer", grader, {
-    "yes": END,
-    "no": 'generate_answer'
+    "end": END,
+    "no_answer": 'no_answer',
+    "retry": "generate_answer"
 
 })
 
