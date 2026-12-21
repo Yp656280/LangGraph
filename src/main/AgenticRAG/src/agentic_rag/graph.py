@@ -4,6 +4,7 @@ from nodes import grade_node, retrieve_node, rewrite_question, grade_answer, gen
 graph = StateGraph(State)
 
 MAX_REWRITES = 2
+MAX_GENERATIONS = 2
 
 
 def decide_to_generate(state: State):
@@ -17,7 +18,7 @@ def decide_to_generate(state: State):
 
 
 def grader(state: State):
-    if state['supported']:
+    if state['supported'] or state['generation_count'] > MAX_GENERATIONS:
         return "yes"
     return "no"
 

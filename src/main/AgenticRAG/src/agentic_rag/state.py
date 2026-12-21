@@ -8,3 +8,4 @@ class State(TypedDict):
     rewrite_count: int
     answer: str
     supported: bool
+    generation_count: int
