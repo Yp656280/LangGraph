@@ -71,7 +71,9 @@ if __name__ == "__main__":
         "question": "What is a node ",
         "documents": [],
         "rewrite_count": 0,
-        "answer": ""
+        "answer": "",
+        "supported": False,
+        "generation_count": 0
     },
         config={"recursion_limit": 20}
     )
