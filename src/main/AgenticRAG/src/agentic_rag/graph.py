@@ -58,26 +58,26 @@ graph.add_conditional_edges("grade_answer", grader, {
 
 })
 
-app = graph.compile()
-
-png_data = app.get_graph().draw_mermaid_png()
-
-with open("agentic_rag_graph.png", "wb") as f:
-    f.write(png_data)
-
 
 if __name__ == "__main__":
     result = app.invoke({
         "question": "What is a node ",
         "documents": [],
         "rewrite_count": 0,
-        "answer": ""
+        "answer": "",
+        "supported": False,
+        "generation_count": 0
     },
         config={"recursion_limit": 20}
     )
     print("Final Answer:", result["answer"])
     print("\nRelevant documents:")
+    app = graph.compile()
 
+    png_data = app.get_graph().draw_mermaid_png()
+
+    with open("agentic_rag_graph.png", "wb") as f:
+        f.write(png_data)
     for doc in result["documents"]:
         print(doc.page_content)
         print("-------------------")

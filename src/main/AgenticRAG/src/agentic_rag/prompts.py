@@ -1,17 +1,27 @@
 from langchain_core.prompts import ChatPromptTemplate
 generate_answer_prompt = ChatPromptTemplate.from_messages([
     (
-        "system", """
-You have to generate the final answer.
+        "system",
+        """
+        You are an assistant answering questions using retrieved documents.
 
-Analyse the context provided and the question asked.
+        Rules:
+        - Answer using only the provided context.
+        - Do not use outside knowledge.
+        - Do not invent or assume information.
+        - If the context does not contain enough information,
+          clearly state that you cannot answer.
+        - Provide a clear and concise answer.
+        """
+    ),
+    (
+        "human",
+        """
+        Question: {question}
 
-Then generate the final answer.
-
-"""
-    ), ("human", """
-Here is my question : {question} and here is the context : {context}
-""")
+        Context: {context}
+        """
+    )
 ])
 
 

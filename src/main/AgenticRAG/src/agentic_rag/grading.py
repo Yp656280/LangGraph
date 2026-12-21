@@ -2,9 +2,7 @@ from pydantic import BaseModel, Field, SecretStr
 from typing import Literal
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_openai import ChatOpenAI
-import os
-from dotenv import load_dotenv
-load_dotenv()
+from llm import llm
 
 
 class GradeDocuments(BaseModel):
@@ -37,17 +35,6 @@ Judge only its relevance to the question.
         {question}
         """)
     ]
-)
-
-api_key = os.getenv("AZURE_FOUNDRY_API_KEY")
-if not api_key:
-    raise ValueError("no api key")
-
-
-llm = ChatOpenAI(
-    model=os.getenv("AZURE_FOUNDRY_MODEL") or "",
-    base_url=os.getenv("AZURE_FOUNDRY_ENDPOINT"),
-    api_key=SecretStr(api_key),
 )
 
 grade_chain = grade_prompt | llm.with_structured_output(GradeDocuments)

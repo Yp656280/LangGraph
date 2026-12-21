@@ -1,23 +1,8 @@
 from langchain_openai import ChatOpenAI
-import os
-from dotenv import load_dotenv
 from typing import Literal
 from prompts import rewrite_prompt, generate_answer_prompt, grade_answer_prompt
 from pydantic import BaseModel, Field, SecretStr
-
-
-load_dotenv()
-
-api_key = os.getenv("AZURE_FOUNDRY_API_KEY")
-if not api_key:
-    raise ValueError("no api key")
-
-
-llm = ChatOpenAI(
-    model=os.getenv("AZURE_FOUNDRY_MODEL") or "",
-    base_url=os.getenv("AZURE_FOUNDRY_ENDPOINT"),
-    api_key=SecretStr(api_key),
-)
+from llm import llm
 
 
 class FinalAnswer(BaseModel):
@@ -28,7 +13,7 @@ class FinalAnswer(BaseModel):
 
 class Output(BaseModel):
     supported: Literal['yes', 'no'] = Field(
-        description="Relevance score: 'yes' or 'no'"
+        description="Whether the generated answer is supported by the context"
     )
 
 

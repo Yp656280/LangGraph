@@ -28,11 +28,17 @@ def rewrite_question(state: State):
 
 
 def no_answer(state: State):
-    print("No relevant documents found after maximum retries.")
+    if state["documents"]:
+        message = (
+            "I found relevant documents, but couldn't generate "
+            "a sufficiently supported answer."
+        )
+    else:
+        message = (
+            "I couldn't find relevant information in the knowledge base."
+        )
 
-    return {
-        "answer": "I couldn't find sufficient information in the knowledge base to answer your question."
-    }
+    return {"answer": message}
 
 
 def generate_answer(state: State):
