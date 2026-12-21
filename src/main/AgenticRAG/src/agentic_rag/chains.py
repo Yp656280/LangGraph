@@ -1,8 +1,8 @@
-from pydantic import SecretStr
 from langchain_openai import ChatOpenAI
 import os
 from dotenv import load_dotenv
-from prompts import rewrite_prompt, generate_answer_prompt
+from typing import Literal
+from prompts import rewrite_prompt, generate_answer_prompt, grade_answer_prompt
 from pydantic import BaseModel, Field, SecretStr
 
 
@@ -26,7 +26,16 @@ class FinalAnswer(BaseModel):
     )
 
 
+class Output(BaseModel):
+    supported: Literal['yes', 'no'] = Field(
+        description="Relevance score: 'yes' or 'no'"
+    )
+
+
 rewrite_chain = rewrite_prompt | llm
 
 generate_answer_chain = generate_answer_prompt | llm.with_structured_output(
     FinalAnswer)
+
+
+grade_answer_chain = grade_answer_prompt | llm.with_structured_output(Output)

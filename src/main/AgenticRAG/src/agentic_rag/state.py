@@ -7,3 +7,4 @@ class State(TypedDict):
     documents: list[Document]
     rewrite_count: int
     answer: str
+    supported: bool

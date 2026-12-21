@@ -2,7 +2,7 @@ from grading import grade_chain
 from state import State
 from ingestion import ingest_documents
 from retrieval import create_retriever
-from chains import rewrite_chain, generate_answer_chain
+from chains import rewrite_chain, generate_answer_chain, grade_answer_chain
 vector_store = ingest_documents()
 retriever = create_retriever(vector_store)
 
@@ -51,3 +51,17 @@ def generate_answer(state: State):
 def retrieve_node(state: State):
 
     return {"documents": retriever.invoke(state['question'])}
+
+
+def grade_answer(state: State):
+    context = "\n\n".join(
+        document.page_content for document in state['documents'])
+    response = grade_answer_chain.invoke({
+        "context": context,
+        "question": state['question'],
+        "answer": state['answer']
+    })
+    if response.supported:
+        return {'supported': True}
+
+    return {'supported': False}

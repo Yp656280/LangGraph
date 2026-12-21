@@ -34,7 +34,7 @@ def split_documents(documents: list[Document]):
     chunks = text_splitter.split_documents(documents)
 
     for index, chunk in enumerate(chunks):
-        id = chunk.metadata['source'].split('\\')[-1].split('.')[0]
+        id = Path(chunk.metadata['source']).stem
         ids.append(f"{id}_{index}")
 
     return ids, chunks
@@ -77,6 +77,6 @@ if __name__ == "__main__":
         k=2
     )
 
-    for result in results:
-        print(result.page_content)
-        print(result.metadata)
+    # for result in results:
+    #     print(result.page_content)
+    #     print(result.metadata)
