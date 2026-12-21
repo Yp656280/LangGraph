@@ -61,9 +61,7 @@ def grade_answer(state: State):
         "question": state['question'],
         "answer": state['answer']
     })
-    if response.supported == 'yes':
-        return {
-            'supported': response.supported == 'yes',
-            'generation_count': state['generation_count'] + 1
-        }
-    return {'supported': False}
+    return {
+        'supported': response.supported == 'yes',
+        'generation_count': state['generation_count'] + 1
+    }
