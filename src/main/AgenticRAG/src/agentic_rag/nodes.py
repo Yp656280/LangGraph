@@ -1,9 +1,10 @@
 from grading import grade_chain
 from state import State
-from ingestion import ingest_documents
+from ingestion import load_vector_store
 from retrieval import create_retriever
 from chains import rewrite_chain, generate_answer_chain, grade_answer_chain
-vector_store = ingest_documents()
+
+vector_store = load_vector_store()
 retriever = create_retriever(vector_store)
 
 

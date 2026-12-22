@@ -40,12 +40,8 @@ def split_documents(documents: list[Document]):
     return ids, chunks
 
 
-def ingest_documents():
-    documents = load_documents()
-    ids, chunks = split_documents(documents)
+def load_vector_store():
 
-    if not documents:
-        raise ValueError("No documents found")
     api_key = os.getenv("AZURE_FOUNDRY_API_KEY")
 
     if not api_key:
@@ -63,9 +59,18 @@ def ingest_documents():
         persist_directory=str(BASE_DIR / "chroma")
     )
 
-    vector_store.add_documents(documents=chunks, ids=ids)
-
     return vector_store
+
+
+def ingest_documents():
+    documents = load_documents()
+    ids, chunks = split_documents(documents)
+
+    if not documents:
+        raise ValueError("No documents found")
+    vector_store = load_vector_store()
+
+    vector_store.add_documents(documents=chunks, ids=ids)
 
 
 if __name__ == "__main__":
