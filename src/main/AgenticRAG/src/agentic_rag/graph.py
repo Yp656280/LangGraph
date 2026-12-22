@@ -58,6 +58,7 @@ graph.add_conditional_edges("grade_answer", grader, {
 
 })
 
+app = graph.compile()
 
 if __name__ == "__main__":
     result = app.invoke({
@@ -72,7 +73,6 @@ if __name__ == "__main__":
     )
     print("Final Answer:", result["answer"])
     print("\nRelevant documents:")
-    app = graph.compile()
 
     png_data = app.get_graph().draw_mermaid_png()
 
