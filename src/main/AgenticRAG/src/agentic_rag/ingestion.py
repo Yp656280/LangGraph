@@ -76,12 +76,3 @@ def ingest_documents():
 if __name__ == "__main__":
 
     vector_store = ingest_documents()
-
-    results = vector_store.similarity_search(
-        "What is LangGraph?",
-        k=2
-    )
-
-    # for result in results:
-    #     print(result.page_content)
-    #     print(result.metadata)
